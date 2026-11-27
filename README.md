@@ -16,11 +16,11 @@ A 2D Angry Birds-style physics game in C++, built on my school's custom engine. 
 
 ## Tech
 
-Language: C++ 
-Engine: School's custom engine (DigiPen / Singapore Institute of Technology)
-Level data: JSON
-Team: Team of 5
-Duration: 14 weeks
+- Language: C++ 
+- Engine: School's custom engine (DigiPen / Singapore Institute of Technology)
+- Level data: JSON
+- Team: Team of 5
+- Duration: 14 weeks
 
 ## How to run
 
