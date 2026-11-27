@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{f61dd1bc-5419-4a5a-89a0-817b6f0fbc2b}</ProjectGuid>
+    <RootNamespace>AEngine</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+    <EnableASAN>false</EnableASAN>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+    <CharacterSet>MultiByte</CharacterSet>
+    <EnableASAN>false</EnableASAN>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="Shared">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <OutDir>$(SolutionDir)bin\$(Configuration)-$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir).tmp\$(Configuration)-$(Platform)\</IntDir>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(SolutionDir)Extern\AlphaEngine\include</IncludePath>
+    <LibraryPath>$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);$(SolutionDir)Extern\AlphaEngine\lib</LibraryPath>
+    <TargetName>FortressFight</TargetName>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <OutDir>$(SolutionDir)bin\$(Configuration)-$(Platform)\</OutDir>
+    <IntDir>$(SolutionDir).tmp\$(Configuration)-$(Platform)\</IntDir>
+    <IncludePath>$(VC_IncludePath);$(WindowsSDK_IncludePath);$(SolutionDir)Extern\AlphaEngine\include</IncludePath>
+    <LibraryPath>$(VC_LibraryPath_x64);$(WindowsSDK_LibraryPath_x64);$(SolutionDir)Extern\AlphaEngine\lib</LibraryPath>
+    <TargetName>FortressFight</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>_DEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <PrecompiledHeaderFile>pch.hpp</PrecompiledHeaderFile>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>Alpha_EngineD.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy "$(SolutionDir)Assets\" "$(OutDir)Assets\" /s /r /y /q
+xcopy "$(SolutionDir)Extern\AlphaEngine\lib\freetype.dll" "$(OutDir)" /s /r /y /q
+xcopy "$(SolutionDir)Extern\AlphaEngine\lib\Alpha_EngineD.dll" "$(OutDir)" /s /r /y /q
+xcopy "$(SolutionDir)Extern\AlphaEngine\lib\fmodL.dll" "$(OutDir)" /s /r /y /q</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level4</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <PreprocessorDefinitions>NDEBUG;_CONSOLE;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>Alpha_Engine.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <PostBuildEvent>
+      <Command>xcopy "$(SolutionDir)Assets\" "$(OutDir)Assets\" /s /r /y /q
+xcopy "$(SolutionDir)Extern\AlphaEngine\lib\freetype.dll" "$(OutDir)" /s /r /y /q
+xcopy "$(SolutionDir)Extern\AlphaEngine\lib\Alpha_Engine.dll" "$(OutDir)" /s /r /y /q
+xcopy "$(SolutionDir)Extern\AlphaEngine\lib\fmod.dll" "$(OutDir)" /s /r /y /q</Command>
+    </PostBuildEvent>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="AbilitiesFileManager.cpp" />
+    <ClCompile Include="AbilitiesManager.cpp" />
+    <ClCompile Include="Ability.cpp" />
+    <ClCompile Include="AssetsManager.cpp" />
+    <ClCompile Include="Attributes.cpp" />
+    <ClCompile Include="AudioManager.cpp" />
+    <ClCompile Include="BgAnimation.cpp" />
+    <ClCompile Include="Button.cpp" />
+    <ClCompile Include="CameraManager.cpp" />
+    <ClCompile Include="CannonManager.cpp" />
+    <ClCompile Include="Card.cpp" />
+    <ClCompile Include="Collider.cpp" />
+    <ClCompile Include="CollisionManager.cpp" />
+    <ClCompile Include="Color.cpp" />
+    <ClCompile Include="ConfirmDialog.cpp" />
+    <ClCompile Include="Credits.cpp" />
+    <ClCompile Include="Character.cpp" />
+    <ClCompile Include="EffectsManager.cpp" />
+    <ClCompile Include="GameObject.cpp" />
+    <ClCompile Include="GameStateManager.cpp" />
+    <ClCompile Include="GraphicsManager.cpp" />
+    <ClCompile Include="Guide.cpp" />
+    <ClCompile Include="InstructionsOverlay.cpp" />
+    <ClCompile Include="LevelSelect.cpp" />
+    <ClCompile Include="Loading.cpp" />
+    <ClCompile Include="ParticlesManager.cpp" />
+    <ClCompile Include="PauseMenu.cpp" />
+    <ClCompile Include="GameTrackingManager.cpp" />
+    <ClCompile Include="ResultsUI.cpp" />
+    <ClCompile Include="Settings.cpp" />
+    <ClCompile Include="Splash.cpp" />
+    <ClCompile Include="TileIndex.cpp" />
+    <ClCompile Include="Level.cpp" />
+    <ClCompile Include="LevelManager.cpp" />
+    <ClCompile Include="Main.cpp" />
+    <ClCompile Include="MainMenu.cpp" />
+    <ClCompile Include="MapEditor.cpp" />
+    <ClCompile Include="MapManager.cpp" />
+    <ClCompile Include="pch.cpp" />
+    <ClCompile Include="Physics.cpp" />
+    <ClCompile Include="PhysicsManager.cpp" />
+    <ClCompile Include="Projectile.cpp" />
+    <ClCompile Include="TextObject.cpp" />
+    <ClCompile Include="Tile.cpp" />
+    <ClCompile Include="BaseTypes.cpp" />
+    <ClCompile Include="TowerShield.cpp" />
+    <ClCompile Include="Tutorial.cpp" />
+    <ClCompile Include="UICursor.cpp" />
+    <ClCompile Include="UIManager.cpp" />
+    <ClCompile Include="Utils.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="AbilitiesFileManager.hpp" />
+    <ClInclude Include="AbilitiesManager.hpp" />
+    <ClInclude Include="Ability.hpp" />
+    <ClInclude Include="AssetsManager.hpp" />
+    <ClInclude Include="Attributes.hpp" />
+    <ClInclude Include="AudioManager.hpp" />
+    <ClInclude Include="BgAnimation.hpp" />
+    <ClInclude Include="Button.hpp" />
+    <ClInclude Include="CameraManager.hpp" />
+    <ClInclude Include="CannonManager.hpp" />
+    <ClInclude Include="Card.hpp" />
+    <ClInclude Include="Collider.hpp" />
+    <ClInclude Include="CollisionManager.hpp" />
+    <ClInclude Include="Color.hpp" />
+    <ClInclude Include="Config.hpp" />
+    <ClInclude Include="ConfirmDialog.hpp" />
+    <ClInclude Include="Credits.hpp" />
+    <ClInclude Include="Character.hpp" />
+    <ClInclude Include="EffectsManager.hpp" />
+    <ClInclude Include="GameTrackingManager.hpp" />
+    <ClInclude Include="GameObject.hpp" />
+    <ClInclude Include="GameStateManager.hpp" />
+    <ClInclude Include="GraphicsManager.hpp" />
+    <ClInclude Include="Guide.hpp" />
+    <ClInclude Include="json.hpp" />
+    <ClInclude Include="InstructionsOverlay.hpp" />
+    <ClInclude Include="LevelSelect.hpp" />
+    <ClInclude Include="Loading.hpp" />
+    <ClInclude Include="Particles.hpp" />
+    <ClInclude Include="ParticlesManager.hpp" />
+    <ClInclude Include="PauseMenu.hpp" />
+    <ClInclude Include="ResultsUI.hpp" />
+    <ClInclude Include="Settings.hpp" />
+    <ClInclude Include="Splash.hpp" />
+    <ClInclude Include="TileIndex.hpp" />
+    <ClInclude Include="Level.hpp" />
+    <ClInclude Include="LevelManager.hpp" />
+    <ClInclude Include="MainMenu.hpp" />
+    <ClInclude Include="MapEditor.hpp" />
+    <ClInclude Include="MapManager.hpp" />
+    <ClInclude Include="pch.hpp" />
+    <ClInclude Include="Physics.hpp" />
+    <ClInclude Include="PhysicsManager.hpp" />
+    <ClInclude Include="Projectile.hpp" />
+    <ClInclude Include="TextObject.hpp" />
+    <ClInclude Include="Tile.hpp" />
+    <ClInclude Include="BaseTypes.hpp" />
+    <ClInclude Include="TowerShield.hpp" />
+    <ClInclude Include="Tutorial.hpp" />
+    <ClInclude Include="UICursor.hpp" />
+    <ClInclude Include="UIManager.hpp" />
+    <ClInclude Include="Utils.hpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\Assets\DataAbilities\Abilities.json" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
